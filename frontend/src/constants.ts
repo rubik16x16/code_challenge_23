@@ -31,3 +31,9 @@ export const menuItemTexts: Record<string, string> = {
   DELETE_NOTICE: 'Delete Notice',
   DELETE_NOTICE_BY_SELF: 'Delete Notice'
 };
+
+export const roles: NameIdType[] = [
+  {name: 'Admin', id: '1'},
+  {name: 'Teacher', id: '2'},
+  {name: 'Student', id : '3'}
+]

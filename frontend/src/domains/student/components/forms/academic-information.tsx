@@ -18,6 +18,7 @@ import { DATE_FORMAT } from '@/utils/helpers/date';
 import { StudentProps } from '../../types';
 import { useClasses } from '../../hooks';
 import { useGetSectionsQuery } from '@/domains/section/api';
+import { roles } from '@/constants';
 
 export const AcademicInformation = () => {
   const {
@@ -95,14 +96,33 @@ export const AcademicInformation = () => {
           />
         </FormControl>
         <Box>
-          <TextField
-            {...register('roll')}
-            error={Boolean(errors.roll)}
-            helperText={errors.roll?.message}
-            label='Roll'
-            size='small'
-            slotProps={{ inputLabel: { shrink: true } }}
-          />
+          <FormControl size='small' sx={{ width: '150px' }} error={Boolean(errors.roll)}>
+            <InputLabel id='roll' shrink>
+              Roll
+            </InputLabel>
+            <Controller
+              name='roll'
+              control={control}
+              render={({ field: { onChange, value }, fieldState: { error } }) => (
+                <>
+                  <Select
+                    label='Roll'
+                    labelId='roll'
+                    value={value}
+                    onChange={(e) => onChange(Number(e.target.value))}
+                    notched
+                  >
+                    {roles.map((role) => (
+                      <MenuItem value={role.id} key={role.id}>
+                        {role.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                  <FormHelperText>{error?.message}</FormHelperText>
+                </>
+              )}
+            />
+          </FormControl>
         </Box>
         <Box>
           <Controller
